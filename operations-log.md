@@ -5,4 +5,5 @@
 - Login user: ec2-user
 - Working directory checked: /home/ec2-user
 - Sudo validation: successful
+- Created a branch for this lab
 
