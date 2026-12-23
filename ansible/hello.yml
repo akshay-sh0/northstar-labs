@@ -7,3 +7,9 @@
     - name: Print a mission message
       ansible.builtin.debug:
         msg: "Northstar playbook is running"
+
+    - name: Create the Northstar managed note
+      ansible.builtin.copy:
+        dest: /home/ec2-user/northstar-labs/ansible/managed-note.txt
+        content: "Managed by Ansible"
+        mode: "0644"
