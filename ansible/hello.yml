@@ -1,0 +1,9 @@
+---
+- name: Northstar first play
+  hosts: local
+  gather_facts: false
+
+  tasks:
+    - name: Print a mission message
+      ansible.builtin.debug:
+        msg: "Northstar playbook is running"
