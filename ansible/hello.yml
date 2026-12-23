@@ -2,6 +2,9 @@
 - name: Northstar first play
   hosts: local
   gather_facts: false
+  vars:
+    create_northstar_note: true
+    northstar_note_content: "Managed by Ansible"
 
   tasks:
     - name: Print a mission message
@@ -11,5 +14,6 @@
     - name: Create the Northstar managed note
       ansible.builtin.copy:
         dest: /home/ec2-user/northstar-labs/ansible/managed-note.txt
-        content: "Managed by Ansible"
+        content: "{{ northstar_note_content }}"
         mode: "0644"
+      when: create_northstar_note | bool
